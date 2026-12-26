@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFile} from 'node:child_process';
+const [candidate,root='.tools/solver-perf/full',...seedArgs]=process.argv.slice(2);
+if(!candidate)throw Error('Usage: node scripts/benchmark-full-solver.mjs CANDIDATE_EXE [OUTPUT_DIRECTORY] [SEEDS...]');
+const seeds=seedArgs.length?seedArgs.map(Number):[11,12,13];
+fs.mkdirSync(root,{recursive:true});
+const started=new Date().toISOString();
+fs.writeFileSync(path.join(root,'runs.json'),JSON.stringify({started,candidate:path.resolve(candidate),seeds,mode:'direct',limit:4294967295,concurrency:seeds.length},null,2));
+const jobs=seeds.map(async seed=>{
+  const prefix=path.join(root,`seed-${seed}`);
+  const child=execFile(path.resolve(candidate),[String(seed),'4294967295',prefix,'direct'],{windowsHide:true,maxBuffer:16*1024*1024});
+  const output=fs.createWriteStream(`${prefix}.txt`);
+  child.stdout.pipe(output);child.stderr.pipe(output,{end:false});
+  await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',code=>code===0?resolve():reject(Error(`seed ${seed}: exit ${code}`)));});
+  const r=JSON.parse(fs.readFileSync(`${prefix}-result.json`));
+  console.log(`seed=${seed} status=${r.status} max=${r.max} ideal=${r.ideal_snake} seconds=${r.seconds.toFixed(1)} longest=${r.longest_seconds.toFixed(3)}`);
+  return r;
+});
+const settled=await Promise.allSettled(jobs);
+const results=settled.map((r,i)=>r.status==='fulfilled'?r.value:{seed:seeds[i],error:String(r.reason)});
+fs.writeFileSync(path.join(root,'results.json'),JSON.stringify({started,finished:new Date().toISOString(),concurrent:true,results},null,2));
+if(results.some(r=>r.error||r.status!=='Complete'||!r.ideal_snake))throw Error('A full run did not complete with an ideal snake; inspect raw results.');
+console.log(`Verified ${results.length} complete ideal snakes. Replay each turns.jsonl with apex-bench --replay=PATH.`);

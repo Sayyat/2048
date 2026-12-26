@@ -1,0 +1,73 @@
+{
+  "scope": "strict completion regression corpus; a local certificate or a maximum tile alone is not a pass",
+  "cases": [
+    {
+      "name": "late-40981",
+      "input": "fixtures/late-game-40981.json",
+      "expected": "Complete",
+      "observed_baseline": "NoEscape",
+      "observed_baseline_runner_sha256": "97E74777B3FC9202EAABE90AC7AB94FEA639978FEC87D4DC75AE555DDB0EFF8E",
+      "origin": "oldest retained state, exact RNG and reconstructed absolute Undo counter of the recorded 41237 loss"
+    },
+    {
+      "name": "late-41201",
+      "input": "fixtures/late-game-41201.json",
+      "expected": "Complete",
+      "observed_baseline": "not_run",
+      "origin": "user-rewound live save captured before repair, including its current RNG and Undo history; same recorded game, not an independent fresh game"
+    },
+    {
+      "name": "candidate-late-107000",
+      "input": "fixtures/candidate-late-107000.json",
+      "expected": "Complete",
+      "observed_baseline": "not_run",
+      "origin": "exact Game/RNG/Undo checkpoint before the 110150 loss exposed by a rejected candidate; same latest game continuation, not a separate recorded user game"
+    },
+    {
+      "name": "candidate-tail-112281",
+      "input": "fixtures/candidate-tail-112281.json",
+      "expected": "Complete",
+      "observed_baseline": "not_run",
+      "origin": "before the seven-cell ending loss exposed by the previous candidate on late-81640; not a separate recorded user game"
+    },
+    {
+      "name": "late-64440",
+      "input": "fixtures/late-game-64440.json",
+      "expected": "Complete",
+      "observed_baseline": "NoEscape"
+    },
+    {
+      "name": "late-81640",
+      "input": "fixtures/late-game-81640.json",
+      "expected": "Complete",
+      "observed_baseline": "Complete"
+    },
+    {
+      "name": "spawn-handoff-112000",
+      "input": "fixtures/spawn-handoff-112000.json",
+      "expected": "Complete",
+      "observed_baseline": "NoEscape",
+      "origin": "ending exposed by rejected UP-only continuation; not a separate recorded user game"
+    },
+    {
+      "name": "winning-12-tail",
+      "input": "fixtures/winning-12-tail.json",
+      "expected": "Complete",
+      "observed_baseline": "Complete"
+    },
+    {
+      "name": "winning-13-tail",
+      "input": "fixtures/winning-13-tail.json",
+      "expected": "Complete",
+      "observed_baseline": "Complete"
+    },
+    {
+      "name": "winning-42min-tail",
+      "input": "fixtures/winning-42min-tail.json",
+      "expected": "Complete",
+      "observed_baseline": "Complete",
+      "origin": "cold Controller restart at oldest retained board and RNG of the observed 42:14 win; older history unavailable, Undo counter normalized to zero; reference takes 253 moves, not the original 256-move active-controller suffix"
+    }
+  ],
+  "baseline_sha256": "C87197038A76A8CCA52A84983000ECC13AED763FCE64C8AA217A3FE22F7B852D"
+}

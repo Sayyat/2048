@@ -1,0 +1,49 @@
+{
+  "origin": [
+    4,
+    8,
+    2,
+    4,
+    0,
+    64,
+    32,
+    16,
+    4,
+    256,
+    512,
+    1024,
+    131072,
+    32768,
+    16384,
+    8192
+  ],
+  "direction": "down",
+  "rejected_spawn": {
+    "cell": 4,
+    "tile": 4
+  },
+  "protected_cells": [
+    12,
+    13,
+    14,
+    15,
+    11,
+    10,
+    9
+  ],
+  "protected_values": [
+    131072,
+    32768,
+    16384,
+    8192,
+    1024,
+    512,
+    256
+  ],
+  "reachable_states": 15,
+  "edges": 16,
+  "leaves_without_preserving_move": 8,
+  "maximum_further_moves": 6,
+  "has_prefix_advance": false,
+  "certificate": "all directions and all 2/4 spawns exhaustively enumerated; all prefix-preserving branches end; no random-state access"
+}

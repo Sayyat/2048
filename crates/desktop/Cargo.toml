@@ -1,0 +1,12 @@
+[package]
+name = "snake2048-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+snake2048-core = { path = "../core", features = ["parallel-search"] }
+serde_json = "1"
+bevy = { version = "0.20.1", default-features = false, features = ["default_app", "default_platform", "ui_api", "ui_bevy_render", "bevy_ui_widgets", "ui_picking"] }
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = "0.6.2"

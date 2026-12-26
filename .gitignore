@@ -1,0 +1,23 @@
+/target/
+/.tools/
+/dist/
+/android/.gradle/
+/android/local.properties
+/android/**/build/
+/android/app/src/main/jniLibs/
+*.log
+__pycache__/
+*.pyc
+
+# Large local simulation and evidence dumps in docs/ (keep markdown docs, fixtures, and regression witnesses)
+/docs/*.zip
+/docs/*.json
+/docs/*.jsonl
+/docs/*.png
+/docs/*.txt
+!/docs/solver-regression-cases.json
+!/docs/apex-tight-spawn-witness.json
+!/docs/late-game-trap.json
+!/docs/late-game-repair-witness.json
+!/docs/late-game-2-main-witness.json
+
